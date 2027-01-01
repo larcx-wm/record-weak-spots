@@ -1,0 +1,109 @@
+{
+ "as in practice": {
+  "verdict": {
+   "fails": 0.077,
+   "mixed": 0.923
+  },
+  "pays_on_average": {
+   "no": 1.0
+  },
+  "repairs_the_weakest_types_better": {
+   "no": 0.001,
+   "open": 0.104,
+   "yes": 0.895
+  },
+  "settings_where_it_saves_a_fifth": {
+   "0": 0.085,
+   "1": 0.683,
+   "2": 0.23,
+   "3": 0.003
+  },
+  "settings_still_open": {
+   "0": 0.418,
+   "1": 0.446,
+   "2": 0.126,
+   "3": 0.01,
+   "4": 0.001
+  },
+  "round 1, all": {
+   "a little better": 0.585,
+   "not better": 0.415
+  },
+  "round 1, weakest five": {
+   "saves a fifth": 1.0
+  },
+  "round 1, other nine": {
+   "clearly worse, but by less than 5%": 1.0
+  }
+ },
+ "no difference anywhere": {
+  "verdict": {
+   "fails": 0.931,
+   "mixed": 0.069
+  },
+  "pays_on_average": {
+   "no": 0.982,
+   "open": 0.018
+  },
+  "repairs_the_weakest_types_better": {
+   "no": 0.796,
+   "open": 0.203,
+   "yes": 0.001
+  },
+  "settings_where_it_saves_a_fifth": {
+   "0": 0.978,
+   "1": 0.022,
+   "2": 0.0
+  },
+  "settings_still_open": {
+   "0": 0.336,
+   "1": 0.423,
+   "2": 0.189,
+   "3": 0.046,
+   "4": 0.006
+  },
+  "round 1, all": {
+   "a little better": 0.024,
+   "not better": 0.949,
+   "worse": 0.027
+  },
+  "round 1, weakest five": {
+   "a little better": 0.019,
+   "not better": 0.91,
+   "saves a fifth": 0.0,
+   "too close to say": 0.03,
+   "worse": 0.041
+  },
+  "round 1, other nine": {
+   "at most 5% worse": 0.985,
+   "clearly worse, but by less than 5%": 0.015
+  }
+ },
+ "the planner in the idea's place": {
+  "verdict": {
+   "holds": 1.0
+  },
+  "pays_on_average": {
+   "yes": 1.0
+  },
+  "repairs_the_weakest_types_better": {
+   "yes": 1.0
+  },
+  "settings_where_it_saves_a_fifth": {
+   "5": 0.001,
+   "6": 0.999
+  },
+  "settings_still_open": {
+   "0": 1.0
+  },
+  "round 1, all": {
+   "saves a fifth": 1.0
+  },
+  "round 1, weakest five": {
+   "saves a fifth": 1.0
+  },
+  "round 1, other nine": {
+   "at most 5% worse": 1.0
+  }
+ }
+}
