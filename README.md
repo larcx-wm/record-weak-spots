@@ -5,7 +5,7 @@ Find what a world model predicts worst, then have people or robots record exactl
 | | |
 |---|---|
 | Status | Plan drafted |
-| Has anyone done it? | Nearly |
+| Has anyone done it? | In simulation, mostly. Not with a person's choice beside it |
 | Score after checking | 2 out of 5 |
 | How it could be tested | Small simulated test on the MacBook (first guess) |
 

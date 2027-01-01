@@ -1,5 +1,52 @@
 # What was found: Record what the model gets wrong
 
+## Update, 1 January 2027: searched again before the test
+
+Five AI agents searched and a sixth tried to prove them wrong. arxiv.org and several other sites can't be opened from here, so papers were read as text copies on huggingface.co, as project pages or code, or only as search summaries. The last column says which.
+
+**Has anyone done it? In simulation, mostly yes.** The first search had missed the closest paper. [WAKER](https://huggingface.co/papers/2306.09205.md) (2024) gave scene types a larger share of the recordings where its world model was unsure. It compared that with an even mix and with a hand-made rule, at the same number of steps. On the worst 10% of the scenes the aimed way won on 13 of 14 tasks. On the average over all scenes the gain was small.
+
+**What we found nowhere:** all of these side by side for a world model at the same number of recordings: aimed by measured error, an even mix, a fixed rule, and a person's choice. Also missing are few recordings, types of *action*, and a JEPA model. That is not proof that nobody has done it.
+
+| Work | What it did | What it leaves open | How it was read |
+|---|---|---|---|
+| [WAKER](https://huggingface.co/papers/2306.09205.md) (ICLR 2024, [code](https://github.com/marc-rigter/waker)) | World model in simulation. Scene types with high model doubt got more recordings, and 20% always stayed even. Worst 10% of scenes, block pushing: aimed 0.716, even mix 0.590, a rule with 80% hard scenes 0.596, only the hardest scene 0.262. "Record where the error falls fastest" lost to "record where the error is highest" on 12 of 14 tasks | No person choosing. Types of scene only, not of action. Millions of steps. Doubt between copies of the model, not measured error. Not a JEPA model | Main tables and method read |
+| [MMBench2](https://huggingface.co/papers/2606.27326.md) (June 2026) | World model, simulated, 50 recordings per task. New tasks: human play 0.362, error-aimed 0.325, random 0.228 | Every task got the same number. Few test runs. People played, they did not choose what to record | Tables read |
+| [World Action Verifier](https://arxiv.org/abs/2604.01985) (NeurIPS 2026) | Picks recordings by likely error. Uses "largest true error" as the best possible way | No fixed rule, no person | Project page; rivals from a search summary |
+| [OnlineWM](https://huggingface.co/papers/2609.23753.md) (September 2026) | Minecraft world model. A balanced choice beat random. Always taking the worst-predicted case lost to random on all six measures | No fixed rule, no person | Parts read |
+| [ConfAL-WM](https://arxiv.org/abs/2608.25572) (August 2026) | Larger shares for weak tasks beat the worst-predicted picks on 8 of 9 measures. Clearly better than random only at the smallest budget | No rule, no person. One run for the worst-predicted picks | Search summary |
+| [Curiosity-Critic](https://huggingface.co/papers/2604.18701.md) (April 2026) | Toy grid, half of it pure noise. Lower is better: chasing raw error 7.1, random 2.3, chasing only the error that can be learned away 1.9 | A toy world | Parts read |
+| [AIM](https://github.com/princeton-prism/action-influence-maximization) (CoRL 2026) | World model for simulated table pushing. Aims where actions change the outcome, not at error | One run per setting. No person | Second-hand notes |
+| [RoboLineage](https://arxiv.org/abs/2606.22142) (June 2026) | Real robots. Stacking: random 36.7%, fixed rule 66.7%, software 83.3%, person 86.7%. Software and person are too close to tell apart | Robot control models, not world models | Second-hand notes |
+| [Factored Scaling Curves](https://huggingface.co/papers/2505.07728.md) (May 2025) | Spending where success rises fastest beat "everything to the weakest type" | Control models. No person | Parts read |
+| [BudgetMix](https://arxiv.org/abs/2612.39999) (December 2026) | A planned mix, equal numbers and failure-aimed recording each won somewhere | Control models. How "failure-aimed" is defined is unknown to us | Search summary |
+| [Mulligan](https://huggingface.co/papers/2610.05882.md) (October 2026) | Real arm. Recordings aimed at earlier failures against random starts, same number: +11.7, +10.9 and +6.0 points | The aimed set also holds extra full demonstrations. Aimed at failures of a control model | Parts read, files checked |
+| [CureWM](https://huggingface.co/papers/2610.09134.md) and [WorldReforge](https://huggingface.co/papers/2611.33925.md) (October and November 2026) | Robot world models. The *kind* of failure matters: near-copies of good recordings that fail helped far more than ordinary failures. Half failed contact cut the error on objects by 10 to 12% | No error-aimed way, no person | Parts read |
+
+**What theory says**
+- **What counts is how much a type improves per recording, not how wrong it is now.** If a type's error shrinks as more is recorded, the best share grows more slowly than the error ([Rolf and others, 2021](https://arxiv.org/abs/2103.03399), read in part). On their five data sets the average error hardly changed over a wide range of shares, while the error of single groups changed a lot.
+- **Error that can't be learned away is a trap.** If the outcome depends on things nobody can see, recording more of it is wasted.
+- **Expect little on the average and more on the worst type.** Carefully tuned random choice is often as good as clever choice, with usual gains of 1 to 3%.
+
+**What people do in practice**
+- **A believable fixed rule:** half of the new recordings go to contact that goes wrong, the other half to clean ones. Three papers on robot world models used about that share.
+- **Who sells it:** XDOF, Encord, Shuixiang and now Boden Intelligence (funding reported in November 2026) describe "test, find what fails, record that, test again". None of them says that it measures a world model's errors.
+- **In self-driving** it is standard to pick hard or rare cases, and Nvidia reports that this beats random choice and its own experts' picks (search summary only).
+
+**Real recordings that fit**
+- [Dobot CR3A Push-T](https://huggingface.co/datasets/movensys/dobot_cr3a_pushT_task): 231 real recordings of an arm that pushes a T-shaped block, with the block's place at every moment (Apache-2.0).
+- [Mulligan](https://huggingface.co/mulligan): real recordings that were aimed at failures, and as many that were not (MIT).
+
+**Corrections to what stands below**
+- The first search called the gap "no comparison with a fixed rule". WAKER has one.
+- RoboLineage had a fixed rule too. It closed more than half of the gap between random choice and the software.
+- DySCOVER's 47.3% is about a picture model, not a world model.
+- The humanoid paper's "16.5 hours plus 4.4 hours, seven rounds" is not in the copy we could open. Check it before quoting it.
+
+---
+
+*Below: the first search, 28 December 2026, unchanged.*
+
 From the sweep on 28 December 2026. AI agents did the searching and judging, and nobody was interviewed. Only a few of these sources were reopened by hand, so check one before you quote it.
 
 **Verdict:** Research question, not a business, 2 out of 5. How sure: medium.
