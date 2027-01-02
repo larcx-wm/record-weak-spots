@@ -354,3 +354,12 @@ Each one is logged with the time and the reason. A run that dies before it saves
 *Checked before the run:* two AI checkers looked for mistakes and loopholes, and a third one checked what they found. Fixed since then: a seed that an earlier miniature had already used, a question that compared the wrong pair, an answer that the code didn't give, and a code file that could have been changed between the start and the opening.
 
 *Limits:* the better model is still small, and it sees the object's place through the same eye. I wrote it after I had seen the results of round 1, so I chose what "better" means. "Hard in general, over count" is one simple form of knowing and counting. Another one, filling up the old recordings to the general shares, may do better on the weakest types. It wasn't trained.
+
+**After the extra test** (2 January 2027)
+
+- **Begun at 02:34 UTC and opened once, at 05:25 UTC.**
+- **One restart.** The cloud machine was restarted at 03:32 UTC, when 8 of the extra test's 60 labs were done. The other 52 were trained with the same code and the same recordings. Nothing had been opened before.
+- **The fixed rule on real pushes** is harsher than the plan says, too. The six directions get 97% of the new pieces, not 80%. An even mix gives them 86%.
+- **The interval for real pushes** is made a little differently from the plan's words. The scatter of the labs inside one draw is taken out of the scatter between draws. Then the scatter of the 200 labs is added. The code did this from the start, and it is the better way. With the plain spread of the 100 draws, aimed stays "not better" on average. But its gain on the two weakest types would be "too close to say". So would be three smaller differences: how far aimed is behind filling the thin spots on those two types, the average gain of error squared over count, and its lead over aimed.
+- **The old mixes on real pushes** are a little less uneven than drawn: at most half of a type's pieces can be old. The plan didn't say so.
+- **The answers** are in [extra.json](results/extra.json). Aimed: 1. no for both models. 2. yes for the old model, open for the better one and for the second network alone. 3. no everywhere. 4. "Error squared over count" has clearly less error on the weakest five than "hard in general, over count" with the old and the better model. For the second network alone it is open. The verdict stays "mixed".

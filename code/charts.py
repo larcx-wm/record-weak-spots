@@ -26,11 +26,12 @@ def ways(head, sub):
         for i, (n, v, c) in zip(y, rows): v = v[k]; dot(ax, i, v, c); ax.text(v[2] + .45, i, num(v[0]), va="center", fontsize=9.5, color=INK, bbox=dict(fc="white", ec="none", pad=.8))
         ax.set_ylim(max(y) + .6, -1.2); ax.set_xlim(min(v[k][1] for _, v, _ in rows) - .8, max(v[k][2] for _, v, _ in rows) + 2.6)
     A[0].set_yticks(y, [r[0] for r in rows], color=INK); [fig.text(.02, A[0].transData.transform((0, i + .12))[1] / fig.bbox.height, t, fontsize=10.5, weight="bold", va="center") for i, t in marks]; title(fig, head, sub); save(fig, "round1_ways")
+name = lambda t: {"plain": "Plain push", "glance": "Glancing hit", "flick": "Flick", "wall": "Wall", "second": "Second object", "ice": "Ice"}.get(t.split(",")[0], t.capitalize()) + (", " + t.split(", ")[1] if "," in t else "")
 def types(head, sub):
     """Round 1, type by type: what aiming changes, and how many recordings it gives."""
     C = read("checks")["each type"]; K = sorted(C, key=lambda t: C[t]["aimed against the even mix, mm"][0]); y = range(len(K)); fig, A = plt.subplots(1, 2, figsize=(10.6, 6.3), sharey=True, width_ratios=(1.5, 1)); h = fig.get_figheight(); fig.subplots_adjust(.155, .62 / h, .985, 1 - 1.3 / h, .07); ax = A[0]; sides(ax, "mm"); ax.set_title("Change in error, aimed against the even mix", loc="left", fontsize=11, color=INK, pad=6)
     for i, t in zip(y, K): v = C[t]["aimed against the even mix, mm"]; dot(ax, i, v, BLUE); ax.text(v[2] + .15, i, num(v[0]), va="center", fontsize=9.5, color=INK)
-    ax.set_xlim(-5.6, 2.9); ax.set_ylim(len(K) - .4, -.6); name = lambda t: {"plain": "Plain push", "glance": "Glancing hit", "flick": "Flick", "wall": "Wall", "second": "Second object", "ice": "Ice"}.get(t.split(",")[0], t.capitalize()) + (", " + t.split(", ")[1] if "," in t else ""); ax.set_yticks(y, [name(t) for t in K], color=INK)
+    ax.set_xlim(-5.6, 2.9); ax.set_ylim(len(K) - .4, -.6); ax.set_yticks(y, [name(t) for t in K], color=INK)
     ax = A[1]; n = [C[t]["new recordings"][AIMED] for t in K]; e = np.mean([C[t]["new recordings"]["even mix"] for t in K]); ax.barh(y, n, .56, color=BLUE); ax.axvline(e, color=INK, lw=1.5, dashes=(4, 2.7)); ax.set_title("New recordings with aimed", loc="left", fontsize=11, color=INK, pad=6); ax.annotate(f"even mix:\n{e:.0f} of each", (e, 8), (100, 8), fontsize=9.5, color=INK, va="center", arrowprops=dict(arrowstyle="-", color=SOFT, lw=1)); ax.set_xlim(0, 145); ax.set_xticks([]); [ax.text(v + 2, i, f"{v:.0f}", va="center", fontsize=9.5, color=INK, bbox=dict(fc="white", ec="none", pad=.8)) for i, v in zip(y, n)]; title(fig, head, sub); save(fig, "by_type")
 SETS = [("1", "Round 1"), ("evenold", "Even old library"), ("smallold", "Small old library (500)"), ("few", "Few new recordings (240)"), ("many", "Many new recordings (3,840)"), ("none", "Nothing hidden"), ("much", "Much hidden")]
 def settings(pre=""):
@@ -53,19 +54,19 @@ def extra(f="extra"):
         at += .4
     fig, A = plt.subplots(1, 2, figsize=(10.6, 1.95 + .4 * at), sharey=True); h = fig.get_figheight(); fig.subplots_adjust(.29, .62 / h, .985, 1 - 1.3 / h, .07)
     for ax, k, t in ((A[0], "all", "Average over all 14 types"), (A[1], "weakest five", "The five weakest types of each lab")):
-        sides(ax); ax.set_title(t, loc="left", fontsize=11, color=INK, pad=6); lo, hi = min(v[k][1] for _, v, _, _ in rows), max(v[k][2] for _, v, _, _ in rows); ax.set_xlim(min(lo, 0) - .1 * (hi - lo), max(hi, 0) + .18 * (hi - lo))
+        sides(ax); ax.set_title(t, loc="left", fontsize=11, color=INK, pad=6); lo, hi = min(min(v[k][1], m[k][0] if m else 0) for _, v, m, _ in rows), max(v[k][2] for _, v, _, _ in rows); ax.set_xlim(min(lo, 0) - .1 * (hi - lo), max(hi, 0) + .18 * (hi - lo))
         for i, (_, v, m, col) in zip(y, rows):
             if m: ax.plot([m[k][0]] * 2, [i - .33, i + .33], color=INK, lw=2, zorder=2)
             v = v[k]; dot(ax, i, v, col); ax.text(max(v[2], m[k][0] if m else v[2]) + .025 * (hi - lo), i, num(v[0]), va="center", fontsize=9.5, color=INK, bbox=dict(fc="white", ec="none", pad=.8))
         ax.set_ylim(max(y) + .7, -.6)
     A[0].set_yticks(y, [r[0] for r in rows], color=INK, fontsize=10); A[0].set_yticklabels([r[0] for r in rows], ha="left"); A[0].tick_params(axis="y", pad=.27 * 10.6 * 72 - 8); [fig.text(.02, A[0].transData.transform((0, i + .12))[1] / fig.bbox.height, t, fontsize=10.5, weight="bold", va="center") for i, t in heads]
-    title(fig, "The extra test: the idea with a better model", "In simulation, 60 new labs, planned after round 1 had been seen. Change in error. Left of zero: the first way is better. Line: 95% interval.\nBlack mark: what a quarter more recordings bring."); save(fig, "extra")
+    title(fig, "The extra test: the idea with a better model", "In simulation, 60 new labs, planned after round 1 had been seen. Change in error. Left of zero: the first way is better. Line: 95% interval.\nBlack mark: what a quarter more recordings bring. \u201cKnowing\u201d: which types are hard in general, from 24 other labs."); save(fig, "extra")
 def scene():
     """One example of each type. Drawn larger than what the world model gets (64 x 64 dots)."""
     import mujoco, sim as E
     def draw(m, d): m.vis.global_.offwidth = m.vis.global_.offheight = 360; q = mujoco.Renderer(m, 360, 360); q.update_scene(d, camera="top"); x = q.render().copy(); q.close(); return x
     E._draw = draw; fig = plt.figure(figsize=(10.6, 7.35)); title(fig, "The 14 types of situation", "In simulation, drawn larger than what the world model sees. Left: before the push. Right: after it. The small red block is the paddle.")
-    for t in range(E.NT): r = np.random.default_rng([3900, t, 3]); s = E.new_start(r, t); I = E.run(s, E.push(s, .5 * r.normal(size=4)), r, 0., True)[2]; x, y = .02 + (t % 4) * .245, .685 - (t // 4) * .225; [(lambda a: (a.imshow(i), a.axis("off")))(fig.add_axes([x + j * .111, y, .108, .156])) for j, i in enumerate((I[0], I[-1]))]; fig.text(x, y + .163, E.TYPES[t][0].upper() + E.TYPES[t][1:], fontsize=10.5, va="bottom")
+    for t in range(E.NT): r = np.random.default_rng([3900, t, 3]); s = E.new_start(r, t); I = E.run(s, E.push(s, .5 * r.normal(size=4)), r, 0., True)[2]; x, y = .02 + (t % 4) * .245, .685 - (t // 4) * .225; [(lambda a: (a.imshow(i), a.axis("off")))(fig.add_axes([x + j * .111, y, .108, .156])) for j, i in enumerate((I[0], I[-1]))]; fig.text(x, y + .163, name(E.TYPES[t]), fontsize=10.5, va="bottom")
     save(fig, "types")
 
 
