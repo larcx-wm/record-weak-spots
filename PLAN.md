@@ -297,3 +297,60 @@ The parts that a reader should know before believing any result:
 ## Changes after this was frozen
 
 Each one is logged with the time and the reason. A run that dies before it saves a result is repeated with the same code and the same recordings, and logged.
+
+**The rounds.** Each was opened once, by `code/round.py`, and the real pushes by `code/real.py`. 1 January 2027, UTC: even old library 16:43, small old library 17:13, round 1 20:29, nothing hidden 21:16, much hidden 22:04, few new recordings 23:20, many new recordings 00:16 (2 January), real pushes 00:16 (done at 02:31). The verdict followed at 02:31. No run died, and no pass mark, rule or test was changed.
+
+**Wrong or missing in this plan**
+- **"No simulated test recording exists" wasn't quite true.** About three hours before the freeze a checker had run the whole test in miniature, with round 1's own random numbers. That made 28 of round 1's 1,680 test starts. The run was far too small to tell anyone anything: its models were 77 mm off. Without these 28 starts both answers stay the same. Found by a checker after round 1.
+  The same miniature also had a settings line with the real random numbers of "even old library" (3 labs, 2 starts of each type). We found no sign that it was run, but its folder is gone. At most 28 of that setting's 560 starts could be touched, and without them its numbers stay the same.
+- **The fixed rule is harsher than it sounds.** "20% evenly" is spread over all 14 types, so the eight hard types get 91% of the recordings and not 80%.
+- **Three things the plan didn't say.** An object that is pushed off the table counts as lying at most 4 cm beyond its edge. In "choosing", only pairs count where one push worked in at least 3 more of its 10 tries. And there an imagined fall counts as up to 50 mm further from the goal.
+
+**The extra test. Planned on 1 January and written down here on 2 January 2027, 02:32 UTC, before it starts and after all frozen rounds had been opened.** It can't change the verdict. Round 1's "no" and "yes" already make it "mixed".
+
+*Why:* the checkers of round 1 found two gaps.
+- The world model is weak. Two simple formulas are 21.5 and 21.7 mm off, the model after 960 aimed recordings 22.9 mm. The formulas use the network's eye only to see where the object is. So the results may not hold for a better model.
+- Aimed beat the same shares for every lab. But nobody had tried the obvious next step: know what is hard in general, *and* count your own old recordings.
+
+*What:* 60 new labs and new test starts (60 of each type), with 2,000 old and 960 new recordings as in round 1. Each lab trains two models:
+- **The old model,** exactly as in round 1.
+- **A better model:** the average of the old model and a second network. The second one tells straight away where the object will be, and sees the push from the object's place. I tried nine forms on four practice labs and looked only at the error with the even mix. This one was 19.7 mm off, the old model 22.3. Adding a formula to the average was a little better still (19.4). I left that out, because the formula is a yardstick here.
+- **Half of the better model is the old one.** So the second network is also scored alone, on the same recordings. This is only reported.
+
+*The ways:* nothing, even mix, a quarter more, fill the thin spots, fixed rule, the same shares for every lab, aimed, error squared over count, and one new way. **Hard in general, over count:** what aimed gave each type on average in 24 practice labs, divided by the lab's own old recordings (plus 50). It needs measurements from other labs, but none from its own. The better model has its own checks, and its own shares from practice. The formula with 20 numbers, which isn't told the type, learns from the same recordings as the even mix. The five weakest types are chosen for each model separately, by its own error before any new recording.
+
+*The questions,* each for both models. "Clearly" means the whole 95% interval. Questions 1 to 3 are answered for aimed. The same answers for error squared over count are reported beside it.
+1. **Does it pay on average?** The plan's rule, without the person's choice, which wasn't asked again.
+2. **Does it repair the weakest types better?** The plan's rule, again without the person's choice. So a "yes" is a little easier than in the plan.
+3. **Does the "yes" hang on one type?** Question 2 again without tall glancing hits. Each lab's five weakest are then chosen from the other 13 types. The "yes" hangs on this type if question 2 is "yes" and this answer isn't. For aimed and the old model round 1 has already answered this: no lead over filling the thin spots. So "no" and "open" both mean "not shown".
+4. **Does measuring add anything to knowing what is hard and counting?** Compared are "error squared over count", which uses the lab's own check, and "hard in general, over count", which uses the checks of 24 other labs. Yes: clearly less error. No: its middle value isn't smaller. Else open. The weakest five decide. The average, and aimed in its place, are reported too.
+
+*What I will write:*
+- If question 2 isn't "yes" for the old model: round 1's "yes" didn't repeat in 60 new labs. This goes right beside the verdict.
+- If question 2 isn't "yes" for the better model: the good part of the verdict wasn't shown for a better model. This goes to the top of the results.
+- If question 2 is "yes" but question 3 isn't: the same sentence says that the "yes" comes from tall glancing hits only.
+- If question 2 is "yes" for the better model but not for the second network alone: the same sentence says so.
+- If a model says "yes" to question 1: this is said, and that it doesn't change the verdict.
+- If question 4 isn't "yes" for a model: we didn't show for that model that measuring your own model helps.
+- "Open" is written as "too close to say", with the interval.
+- The 60 new labs are not added to round 1's 80.
+
+*What I expect,* from a rehearsal on 8 practice labs ([better.json](results/practice/better.json)). Change in error, in %:
+
+| | Old model, average | Old model, weakest five | Better model, average | Better model, weakest five |
+|---|---|---|---|---|
+| Aimed against the even mix | -1.5 [-3.2, -0.1] | -6.4 [-10.8, -2.6] | -0.6 [-2.0, +0.5] | -3.5 [-6.9, -0.9] |
+| A quarter more recordings against the even mix | -1.8 [-2.7, -0.9] | -1.9 [-3.4, -0.6] | -1.0 [-1.6, -0.5] | -0.9 [-1.8, -0.2] |
+| Aimed against filling the thin spots | -0.1 [-1.3, +1.0] | -2.5 [-5.5, -0.1] | +0.5 [-0.6, +1.5] | -1.0 [-3.1, +0.7] |
+| Error squared over count against "hard in general, over count" | -0.7 [-2.4, +0.7] | -1.9 [-5.0, +1.0] | -0.6 [-1.5, +0.2] | -1.5 [-3.6, +0.5] |
+| Aimed against "hard in general, over count" | -0.8 [-2.0, +0.3] | -1.5 [-3.7, +0.6] | -0.3 [-1.1, +0.5] | -0.6 [-2.1, +0.9] |
+
+- These eight labs were kinder to the idea than round 1 (there -0.7% and -4.3% against the even mix). The general shares were made from 24 labs that include these eight, and the better model was picked on four of them.
+- With the even mix the better model was 19.8 mm off, the old one 22.5 and the formula 21.1. So the better model beats the formula on average, by 6% [4, 9]. On the five weakest types that isn't clear (3% [-1, 7]).
+- By the rules the rehearsal says "open" on average for both models. On the weakest types it says "yes" for the old and "open" for the better one.
+- I expect "no" on average for both models, because round 1 did. On the weakest types I expect "yes" for the old model. For the better one it is about a coin flip. Without tall glancing hits I expect no clear lead for aimed. If these eight labs are typical, question 4 will be "yes" for both models on the weakest types. They were kinder to the idea than round 1, so I am not sure.
+- With 60 labs the intervals on the weakest types will be about ±1 point. So a true lead of half a percent would mostly be missed. "Not shown" will not mean that there is none.
+
+*Checked before the run:* two AI checkers looked for mistakes and loopholes, and a third one checked what they found. Fixed since then: a seed that an earlier miniature had already used, a question that compared the wrong pair, an answer that the code didn't give, and a code file that could have been changed between the start and the opening.
+
+*Limits:* the better model is still small, and it sees the object's place through the same eye. I wrote it after I had seen the results of round 1, so I chose what "better" means. "Hard in general, over count" is one simple form of knowing and counting. Another one, filling up the old recordings to the general shares, may do better on the weakest types. It wasn't trained.
