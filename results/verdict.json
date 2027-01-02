@@ -1,0 +1,248 @@
+{
+ "the idea": {
+  "verdict": "mixed",
+  "form": "aimed: by error squared",
+  "pays_on_average": "no",
+  "repairs_the_weakest_types_better": "yes",
+  "round_1": {
+   "all": "a little better",
+   "weakest five": "saves a fifth",
+   "other nine": "clearly worse, but by less than 5%"
+  },
+  "against_each_way_that_measures_nothing": {
+   "even mix": {
+    "all": [
+     -0.7256662964875614,
+     -1.119737880423682,
+     -0.34788940729381934
+    ],
+    "weakest five": [
+     -4.339813967125752,
+     -5.349728934128393,
+     -3.374893840245705
+    ],
+    "other nine": [
+     2.674861382677173,
+     2.0981934208546256,
+     3.3058486579087565
+    ]
+   },
+   "fill the thin spots": {
+    "all": [
+     0.4802087354938491,
+     0.10056728823055464,
+     0.8524850966558782
+    ],
+    "weakest five": [
+     -1.6227993775838663,
+     -2.410545144881065,
+     -0.8418875989325504
+    ],
+    "other nine": [
+     2.391499391657073,
+     1.8215234681844237,
+     2.976285360338715
+    ]
+   },
+   "fixed rule": {
+    "all": [
+     -2.128931207780771,
+     -2.4991899083980895,
+     -1.7710468968005353
+    ],
+    "weakest five": [
+     -2.6429194859918423,
+     -3.5449447012080544,
+     -1.7743240280265908
+    ],
+    "other nine": [
+     -1.602885223505331,
+     -2.180438416582157,
+     -1.023598257465536
+    ]
+   },
+   "a person's choice, without measuring": {
+    "all": [
+     -0.22863492546446165,
+     -0.5997806206845311,
+     0.1282327213324831
+    ],
+    "weakest five": [
+     -2.510096143902559,
+     -3.2430965676563246,
+     -1.7844094615812252
+    ],
+    "other nine": [
+     1.823565360871249,
+     1.2816722555847582,
+     2.398315711837474
+    ]
+   }
+  },
+  "against_a_quarter_more_recordings": {
+   "all": [
+    1.1527130592383652,
+    0.7261203349561606,
+    1.5494551453313508
+   ],
+   "weakest five": [
+    -2.324214115942859,
+    -3.3993047146519713,
+    -1.2915313016818308
+   ]
+  },
+  "against_the_same_shares_for_every_lab": {
+   "all": [
+    -0.7631849753389716,
+    -1.056788101764735,
+    -0.47331947127911395
+   ],
+   "weakest five": [
+    -2.371139340433376,
+    -3.195171875256248,
+    -1.5757314406009035
+   ]
+  },
+  "settings": {
+   "evenold": "not better",
+   "smallold": "not better",
+   "few": "too close to say",
+   "many": "not better",
+   "none": "a little better",
+   "much": "not better"
+  },
+  "saves_a_fifth_in": [],
+  "still_open_in": [
+   "few"
+  ],
+  "real_pushes": "not better",
+  "marks_of_the_first_draft": {
+   "beats the fixed rule": true,
+   "beats the person's choice": false,
+   "no damage to the other types": false
+  }
+ },
+ "measuring and counting together (reported only)": {
+  "verdict": "mixed",
+  "form": "error squared over count",
+  "pays_on_average": "open",
+  "repairs_the_weakest_types_better": "yes",
+  "round_1": {
+   "all": "a little better",
+   "weakest five": "saves a fifth",
+   "other nine": "clearly worse, but by less than 5%"
+  },
+  "against_each_way_that_measures_nothing": {
+   "even mix": {
+    "all": [
+     -1.3299993271597317,
+     -1.8101685993544507,
+     -0.8728987855389465
+    ],
+    "weakest five": [
+     -5.664143112676588,
+     -6.8734850051995275,
+     -4.517224525579165
+    ],
+    "other nine": [
+     2.725583791063813,
+     2.1104834099317418,
+     3.378866010255397
+    ]
+   },
+   "fill the thin spots": {
+    "all": [
+     -0.139869272924385,
+     -0.5053729806514138,
+     0.20125070620090052
+    ],
+    "weakest five": [
+     -3.0217558309069537,
+     -3.89227421348211,
+     -2.1964873884255747
+    ],
+    "other nine": [
+     2.4328787593823593,
+     1.942527654700324,
+     2.966409072804741
+    ]
+   },
+   "fixed rule": {
+    "all": [
+     -2.72500843103827,
+     -3.176091571207861,
+     -2.2828854688424434
+    ],
+    "weakest five": [
+     -3.978992348400717,
+     -5.151135427709507,
+     -2.8556207825657087
+    ],
+    "other nine": [
+     -1.5477919299025618,
+     -2.201573457906386,
+     -0.8862235481721191
+    ]
+   },
+   "a person's choice, without measuring": {
+    "all": [
+     -0.844177187513387,
+     -1.1987268496872454,
+     -0.5108243089108453
+    ],
+    "weakest five": [
+     -3.8877618844007804,
+     -4.745120756252156,
+     -3.0551090832370944
+    ],
+    "other nine": [
+     1.8664391913227043,
+     1.3828398040833523,
+     2.3934050407731693
+    ]
+   }
+  },
+  "against_a_quarter_more_recordings": {
+   "all": [
+    0.5362022638481581,
+    0.04145738678537362,
+    1.0037580520473932
+   ],
+   "weakest five": [
+    -3.6766123349970656,
+    -4.94248434591206,
+    -2.4887236438976887
+   ]
+  },
+  "against_the_same_shares_for_every_lab": {
+   "all": [
+    -1.3674503683072012,
+    -1.7569546390560555,
+    -0.9679530203774251
+   ],
+   "weakest five": [
+    -3.71974943979968,
+    -4.793944178170658,
+    -2.693911659308103
+   ]
+  },
+  "settings": {
+   "evenold": "not better",
+   "smallold": "not better",
+   "few": "too close to say",
+   "many": "not better",
+   "none": "a little better",
+   "much": "not better"
+  },
+  "saves_a_fifth_in": [],
+  "still_open_in": [
+   "few"
+  ],
+  "real_pushes": "a little better",
+  "marks_of_the_first_draft": {
+   "beats the fixed rule": true,
+   "beats the person's choice": true,
+   "no damage to the other types": false
+  }
+ }
+}
